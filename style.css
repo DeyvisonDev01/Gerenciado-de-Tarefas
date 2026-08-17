@@ -1,0 +1,232 @@
+:root {
+  --bg-color: #f8f3e8;
+  --bg-start: #fff1b8;
+  --bg-end: #b8f0d6;
+  --card-color: #ffffff;
+  --border-color: #eadfbe;
+  --text-color: #1e2a2a;
+  --muted-color: #5f6f6a;
+  --primary-color: #1f4d3a;
+  --primary-dark: #163d2c;
+  --danger-color: #d62828;
+  --danger-dark: #a61d1d;
+  --success-color: #2d8f5d;
+  --gold-color: #d4af37;
+  --brown-color: #7a4a2d;
+  --brown-dark: #56331e;
+  --highlight-color: #ff9f43;
+  --highlight-dark: #ef7d14;
+  --add-color: #ffb15a;
+  --add-dark: #eb8e2a;
+  --button-green-1: #2e7d5d;
+  --button-green-2: #1f5f46;
+  --shadow-color: rgba(76, 52, 31, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #ffeb8c 0%, #ffb88a 18%, #c4f2d6 42%, #85d7d0 100%);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 14px;
+}
+
+.app {
+  width: min(100%, 620px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  padding: 6px 4px;
+}
+
+.app-header h1 {
+  font-size: clamp(1.6rem, 2vw, 2.4rem);
+  color: #000000;
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.card {
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px var(--shadow-color);
+}
+
+.input-card,
+.list-card {
+  padding: 14px;
+}
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#task-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+#task-input:focus {
+  border-color: var(--primary-color);
+}
+
+#add-task-btn,
+.task-action {
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 6px 12px rgba(31, 77, 58, 0.18);
+}
+
+#add-task-btn {
+  width: 100%;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--add-color), var(--add-dark));
+}
+
+#add-task-btn:hover {
+  background: linear-gradient(135deg, var(--add-dark), #d66800);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(239, 125, 20, 0.28);
+}
+
+.task-action {
+  background: linear-gradient(135deg, var(--button-green-1), var(--button-green-2));
+}
+
+.task-action:hover {
+  background: linear-gradient(135deg, var(--button-green-2), #153f32);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(31, 77, 58, 0.22);
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7faf8 100%);
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--success-color);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.task-text.done {
+  text-decoration: line-through;
+  color: var(--muted-color);
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.task-action {
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.task-action.delete {
+  background: linear-gradient(135deg, var(--danger-color), var(--danger-dark));
+}
+
+.task-action.delete:hover {
+  background: linear-gradient(135deg, var(--danger-dark), #7f1717);
+}
+
+.task-action:not(.delete):not(.task-action--desmarcar) {
+  background: linear-gradient(135deg, var(--primary-color), #2d6a52);
+}
+
+.task-action:not(.delete):not(.task-action--desmarcar):hover {
+  background: linear-gradient(135deg, var(--primary-dark), #234e3e);
+}
+
+.task-action.task-action--desmarcar {
+  background: linear-gradient(135deg, var(--brown-color), var(--brown-dark));
+}
+
+.task-action.task-action--desmarcar:hover {
+  background: linear-gradient(135deg, var(--brown-dark), #3d2418);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted-color);
+  padding: 8px 0;
+}
+
+@media (min-width: 640px) {
+  body {
+    padding: 40px 20px;
+  }
+
+  .task-form {
+    flex-direction: row;
+  }
+
+  #add-task-btn {
+    width: auto;
+    min-width: 120px;
+  }
+
+  .task-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
